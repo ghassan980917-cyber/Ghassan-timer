@@ -46,7 +46,7 @@
   .inner-frame {
     width: 100%;
     height: 100%;
-    border: 2px solid #0c5449;
+    border: 3px double #0c5449;
     border-radius: 18px;
     padding: 18px 22px 14px 22px;
     position: relative;
@@ -54,10 +54,22 @@
     background: #fffdf8;
   }
 
+  .corner-orn {
+    position: absolute;
+    color: #c99a2e;
+    font-size: 24px;
+    line-height: 1;
+    z-index: 5;
+  }
+  .c-tr { top: 8px; right: 10px; }
+  .c-tl { top: 8px; left: 10px; }
+  .c-br { bottom: 8px; right: 10px; }
+  .c-bl { bottom: 8px; left: 10px; }
+
   .settings-btn {
     position: absolute;
     top: 16px;
-    left: 16px;
+    left: 42px;
     width: 44px;
     height: 44px;
     border-radius: 50%;
@@ -79,10 +91,10 @@
   }
 
   .mosque-banner {
-    border: 3px double #c99a2e;
+    border: 4px double #c99a2e;
     background: #fdf4dc;
     border-radius: 18px;
-    padding: 6px 34px;
+    padding: 6px 36px;
     display: inline-block;
     margin-bottom: 10px;
   }
@@ -213,8 +225,8 @@
   }
 
   .countdown-circle {
-    width: 230px;
-    height: 230px;
+    width: 232px;
+    height: 232px;
     margin: 0 auto;
     border-radius: 50%;
     border: 6px solid #0c5449;
@@ -229,7 +241,7 @@
     font-weight: bold;
     color: #000000;
     white-space: nowrap;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
 
   .cd-time {
@@ -244,7 +256,7 @@
     width: 46%;
     vertical-align: middle;
     text-align: center;
-    padding-left: 28px;
+    padding-left: 34px;
   }
 
   .phone-wrap {
@@ -253,15 +265,15 @@
   }
 
   .phone-text {
-    font-size: 32px;
+    font-size: 33px;
     font-weight: bold;
     color: #111111;
     margin-bottom: 10px;
   }
 
   .phone-icon {
-    width: 74px;
-    height: 118px;
+    width: 76px;
+    height: 120px;
     margin: 0 auto;
     border: 6px solid #263238;
     border-radius: 14px;
@@ -269,7 +281,7 @@
     color: #ff1744;
     font-size: 56px;
     font-weight: bold;
-    line-height: 104px;
+    line-height: 106px;
     text-align: center;
   }
 
@@ -387,7 +399,7 @@
 
   .modal-card {
     background: #fffdf8;
-    border: 4px solid #c99a2e;
+    border: 6px double #c99a2e;
     border-radius: 16px;
     padding: 18px;
     color: #111111;
@@ -470,6 +482,11 @@
 <div id="stage">
   <div class="outer-frame">
     <div class="inner-frame">
+      <div class="corner-orn c-tr">&#10022;</div>
+      <div class="corner-orn c-tl">&#10022;</div>
+      <div class="corner-orn c-br">&#10022;</div>
+      <div class="corner-orn c-bl">&#10022;</div>
+
       <button class="settings-btn" onclick="openSettings()">&#9881;</button>
 
       <div class="top-section">
@@ -507,3 +524,352 @@
       </div>
 
       <div class="ticker-bar">
+        <div id="tickerTrack">﴿ إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا ﴾ &#10070; ﴿ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ ﴾ &#10070; ﴿ قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ﴾ &#10070; ﴿ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ﴾ &#10070; ﴿ قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ﴾</div>
+      </div>
+
+      <div class="overlay" id="iqamaOverlay" onclick="hideOverlays()">
+        <div class="iqama-msg">يرجى إغلاق الهاتف النقال تماماً<br>وتسوية الصفوف وسدّ الخلل</div>
+        <div class="iqama-sub">«استووا ولا تختلفوا فتختلف قلوبكم»</div>
+      </div>
+
+      <div class="overlay" id="adhkarOverlay" onclick="hideOverlays()">
+        <ul class="adhkar-list">
+          <li><span class="adhkar-bullet">&#8226;</span>أستغفر الله &nbsp;&nbsp; أستغفر الله &nbsp;&nbsp; أستغفر الله</li>
+          <li><span class="adhkar-bullet">&#8226;</span>اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام <span class="note">(رواه مسلم)</span></li>
+          <li><span class="adhkar-bullet">&#8226;</span>لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير</li>
+          <li><span class="adhkar-bullet">&#8226;</span>اللهم لا مانع لما أعطيت، ولا معطي لما منعت، ولا ينفع ذا الجد منك الجد <span class="note">(متفق عليه)</span></li>
+          <li><span class="adhkar-bullet">&#8226;</span>لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير ولا حول ولا قوة إلا بالله، لا إله إلا الله ولا نعبد إلا إياه له النعمة وله الفضل وله الثناء الحسن لا إله إلا الله مخلصين له الدين ولو كره الكافرون <span class="note">(رواه مسلم)</span></li>
+          <li><span class="adhkar-bullet">&#8226;</span>سبحان الله <span class="cnt">33</span> والحمد لله <span class="cnt">33</span> والله أكبر <span class="cnt">33</span> ثم يتم المائة بقوله: لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير <span class="note">(رواه مسلم)</span></li>
+          <li><span class="adhkar-bullet">&#8226;</span>قراءة سورة الإخلاص ﴿قل هو الله أحد﴾ — سورة الفلق ﴿قل أعوذ برب الفلق﴾ — سورة الناس ﴿قل أعوذ برب الناس﴾ <span class="note">(بعد كل صلاة)</span></li>
+          <li><span class="adhkar-bullet">&#8226;</span>قراءة آية الكرسي ﴿الله لا إله إلا هو الحي القيوم﴾</li>
+          <li><span class="adhkar-bullet">&#8226;</span>لا إله إلا الله وحده لا شريك له، له الملك وله الحمد يحيي ويميت وهو على كل شيء قدير <span class="note">(رواه الترمذي - عشر مرات بعد صلاة المغرب والصبح)</span></li>
+          <li><span class="adhkar-bullet">&#8226;</span>اللهم إني أسألك علماً نافعاً ورزقاً طيباً وعملاً متقبلاً <span class="note">(بعد السلام من صلاة الفجر)</span></li>
+        </ul>
+      </div>
+
+      <div class="modal" id="settingsModal">
+        <div class="modal-card">
+          <h2>إعدادات مؤقتة المسجد</h2>
+          <div class="fld">
+            <label>اسم المسجد</label>
+            <input type="text" id="inMosque">
+          </div>
+          <div class="fld">
+            <label>اتجاه العرض</label>
+            <select id="inRot">
+              <option value="90">تدوير 90 درجة (حسب السهم)</option>
+              <option value="270">تدوير 270 درجة</option>
+              <option value="0">طولي مباشر بدون تدوير</option>
+            </select>
+          </div>
+          <div id="editPrayers"></div>
+          <div class="fld">
+            <label>التاريخ الهجري اليدوي (اتركه فارغاً للتلقائي)</label>
+            <input type="text" id="inHijri">
+          </div>
+          <div class="fld">
+            <label>التاريخ الميلادي اليدوي (اتركه فارغاً للتلقائي)</label>
+            <input type="text" id="inGreg">
+          </div>
+          <div class="fld">
+            <label>تعديل أيام التاريخ الهجري</label>
+            <select id="inOffset">
+              <option value="-2">-2</option>
+              <option value="-1">-1</option>
+              <option value="0">0</option>
+              <option value="1">+1</option>
+              <option value="2">+2</option>
+            </select>
+          </div>
+          <div class="btn-grid">
+            <div class="btn-cell"><button style="background:#0c5449;" onclick="saveSettings()">حفظ</button></div>
+            <div class="btn-cell"><button style="background:#c99a2e;color:#111111;" onclick="testAdhkar()">الأذكار</button></div>
+            <div class="btn-cell"><button style="background:#b71c1c;" onclick="resetAll()">افتراضي</button></div>
+            <div class="btn-cell"><button style="background:#455a64;" onclick="closeSettings()">إغلاق</button></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+var KEY = 'ghassan_mosque_tv_v18';
+var DEFAULTS = {
+  mosqueName: 'غسان العيسى',
+  rotation: 90,
+  manualHijri: '',
+  manualGreg: '',
+  hijriOffset: 0,
+  prayers: [
+    { id: 'fajr', name: 'الفجر', adhan: '05:07', iqama: 20 },
+    { id: 'shuruq', name: 'الشروق', adhan: '06:33', iqama: 0 },
+    { id: 'dhuhr', name: 'الظهر', adhan: '11:41', iqama: 20 },
+    { id: 'asr', name: 'العصر', adhan: '14:32', iqama: 20 },
+    { id: 'maghrib', name: 'المغرب', adhan: '16:50', iqama: 10 },
+    { id: 'isha', name: 'العشاء', adhan: '18:12', iqama: 10 }
+  ]
+};
+
+function toEn(str) {
+  return String(str).replace(/[٠-٩]/g, function(d) {
+    return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);
+  });
+}
+
+function loadCfg() {
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      if (parsed && parsed.prayers && parsed.prayers.length === 6) {
+        return parsed;
+      }
+    }
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULTS));
+}
+
+function saveCfg() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(cfg));
+  } catch (e) {}
+}
+
+var cfg = loadCfg();
+var lastEvent = '';
+var overlayTimer = null;
+
+function fitStage() {
+  var vw = window.innerWidth || document.documentElement.clientWidth || 1280;
+  var vh = window.innerHeight || document.documentElement.clientHeight || 720;
+  var rot = Number(cfg.rotation);
+  var scale = (rot === 90 || rot === 270)
+    ? Math.min(vw / 1280, vh / 720)
+    : Math.min(vw / 720, vh / 1280);
+  var stage = document.getElementById('stage');
+  stage.style.left = Math.round((vw - 720) / 2) + 'px';
+  stage.style.top = Math.round((vh - 1280) / 2) + 'px';
+  var tf = 'rotate(' + rot + 'deg) scale(' + scale.toFixed(4) + ')';
+  stage.style.webkitTransform = tf;
+  stage.style.transform = tf;
+}
+window.onresize = fitStage;
+fitStage();
+
+function pad(n) {
+  return n < 10 ? '0' + n : '' + n;
+}
+
+function fmt12(t) {
+  var parts = t.split(':');
+  var h = Number(parts[0]) % 12 || 12;
+  var m = Number(parts[1]);
+  return pad(h) + ':' + pad(m);
+}
+
+function addMin(t, mins) {
+  var parts = t.split(':');
+  var total = Number(parts[0]) * 60 + Number(parts[1]) + Number(mins);
+  var nh = Math.floor(total / 60) % 24;
+  var nm = total % 60;
+  return pad(nh) + ':' + pad(nm);
+}
+
+function updateDates(now) {
+  var days = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  document.getElementById('dayEl').textContent = days[now.getDay()];
+
+  var gregText = cfg.manualGreg ? cfg.manualGreg.replace(/^\s+|\s+$/g, '') : '';
+  if (!gregText) {
+    try {
+      gregText = new Intl.DateTimeFormat('ar-KW-u-nu-latn', { day: '2-digit', month: 'long', year: 'numeric' }).format(now);
+    } catch (e) {
+      gregText = pad(now.getDate()) + '/' + pad(now.getMonth() + 1) + '/' + now.getFullYear();
+    }
+  }
+
+  var hijriText = cfg.manualHijri ? cfg.manualHijri.replace(/^\s+|\s+$/g, '') : '';
+  if (!hijriText) {
+    try {
+      var hDate = new Date(now.getTime() + Number(cfg.hijriOffset) * 86400000);
+      hijriText = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn', { day: '2-digit', month: 'long', year: 'numeric' }).format(hDate).replace('هـ', '').replace(/^\s+|\s+$/g, '');
+    } catch (e) {
+      hijriText = '';
+    }
+  }
+
+  document.getElementById('datesEl').textContent = toEn(hijriText ? (hijriText + ' | ' + gregText) : gregText);
+}
+
+function showOverlay(id, ms) {
+  hideOverlays();
+  var el = document.getElementById(id);
+  if (el) el.className = 'overlay show';
+  overlayTimer = setTimeout(hideOverlays, ms);
+}
+
+function hideOverlays() {
+  if (overlayTimer) {
+    clearTimeout(overlayTimer);
+    overlayTimer = null;
+  }
+  var iq = document.getElementById('iqamaOverlay');
+  var ad = document.getElementById('adhkarOverlay');
+  if (iq) iq.className = 'overlay';
+  if (ad) ad.className = 'overlay';
+}
+
+var blinkPhase = false;
+function tick() {
+  try {
+    var now = new Date();
+    var h = now.getHours();
+    var m = now.getMinutes();
+    var s = now.getSeconds();
+    blinkPhase = !blinkPhase;
+
+    document.getElementById('mosqueNameEl').textContent = cfg.mosqueName;
+    document.getElementById('clockEl').textContent = pad(h % 12 || 12) + ':' + pad(m) + ':' + pad(s);
+    document.getElementById('phoneIconEl').style.visibility = blinkPhase ? 'visible' : 'hidden';
+    updateDates(now);
+
+    var nowSec = h * 3600 + m * 60 + s;
+    var target = null;
+    var minDiff = 999999;
+    var mode = 'adhan';
+    var blinkId = '';
+    var todayKey = now.toDateString();
+
+    for (var i = 0; i < cfg.prayers.length; i++) {
+      var p = cfg.prayers[i];
+      var ap = p.adhan.split(':');
+      var aSec = Number(ap[0]) * 3600 + Number(ap[1]) * 60;
+      var hasIqama = Number(p.iqama) > 0;
+      var iSec = hasIqama ? aSec + Number(p.iqama) * 60 : aSec;
+
+      if (hasIqama && nowSec >= aSec && nowSec < (aSec + 120)) {
+        blinkId = p.id;
+      }
+
+      if (hasIqama && nowSec >= aSec && nowSec < iSec) {
+        target = p;
+        minDiff = iSec - nowSec;
+        mode = 'iqama';
+      } else if (mode !== 'iqama') {
+        var diff = aSec - nowSec;
+        if (diff <= 0) diff += 86400;
+        if (diff < minDiff) {
+          minDiff = diff;
+          target = p;
+          mode = 'adhan';
+        }
+      }
+
+      if (hasIqama && nowSec === iSec && lastEvent !== 'iq_' + p.id + todayKey) {
+        lastEvent = 'iq_' + p.id + todayKey;
+        showOverlay('iqamaOverlay', 60000);
+      }
+      if (hasIqama && nowSec === (iSec + 240) && lastEvent !== 'ad_' + p.id + todayKey) {
+        lastEvent = 'ad_' + p.id + todayKey;
+        showOverlay('adhkarOverlay', 180000);
+      }
+    }
+
+    var html = '';
+    for (var j = 0; j < cfg.prayers.length; j++) {
+      var pr = cfg.prayers[j];
+      var isAct = target && target.id === pr.id;
+      var cls = 'prayer-row' + (isAct ? ' active' : '') + (blinkId === pr.id && !blinkPhase ? ' blink-off' : '');
+      var iqText = Number(pr.iqama) > 0 ? fmt12(addMin(pr.adhan, pr.iqama)) : '—';
+      html += '<div class="' + cls + '">' +
+        '<span class="col-adhan">' + fmt12(pr.adhan) + '</span>' +
+        '<span class="col-name">' + pr.name + '</span>' +
+        '<span class="col-iqama">' + iqText + '</span>' +
+        '</div>';
+    }
+    document.getElementById('rowsContainer').innerHTML = html;
+
+    if (target) {
+      var rh = Math.floor(minDiff / 3600);
+      var rm = Math.floor((minDiff % 3600) / 60);
+      var rs = minDiff % 60;
+      var lbl = (target.id === 'shuruq')
+        ? 'المتبقي للشروق'
+        : (mode === 'iqama' ? 'المتبقي لإقامة ' + target.name : 'المتبقي لصلاة ' + target.name);
+      document.getElementById('cdLabelEl').textContent = lbl;
+      document.getElementById('cdTimeEl').textContent = pad(rh) + ':' + pad(rm) + ':' + pad(rs);
+    }
+  } catch (e) {}
+}
+
+var tickerEl = document.getElementById('tickerTrack');
+var tickerX = -680;
+setInterval(function() {
+  try {
+    tickerX += 2;
+    if (tickerX > tickerEl.offsetWidth + 40) {
+      tickerX = -680;
+    }
+    tickerEl.style.left = tickerX + 'px';
+  } catch (e) {}
+}, 30);
+
+function openSettings() {
+  document.getElementById('inMosque').value = cfg.mosqueName;
+  document.getElementById('inRot').value = String(cfg.rotation);
+  document.getElementById('inHijri').value = cfg.manualHijri;
+  document.getElementById('inGreg').value = cfg.manualGreg;
+  document.getElementById('inOffset').value = String(cfg.hijriOffset);
+  var box = '';
+  for (var i = 0; i < cfg.prayers.length; i++) {
+    var p = cfg.prayers[i];
+    box += '<div class="edit-row">' +
+      '<div class="edit-cell">' + p.name + '</div>' +
+      '<div class="edit-cell"><input type="time" id="ea_' + i + '" value="' + p.adhan + '"></div>' +
+      '<div class="edit-cell"><input type="number" id="ei_' + i + '" value="' + p.iqama + '" min="0" max="60"></div>' +
+      '</div>';
+  }
+  document.getElementById('editPrayers').innerHTML = box;
+  document.getElementById('settingsModal').className = 'modal show';
+}
+
+function closeSettings() {
+  document.getElementById('settingsModal').className = 'modal';
+}
+
+function saveSettings() {
+  cfg.mosqueName = document.getElementById('inMosque').value || 'غسان العيسى';
+  cfg.rotation = Number(document.getElementById('inRot').value);
+  cfg.manualHijri = document.getElementById('inHijri').value;
+  cfg.manualGreg = document.getElementById('inGreg').value;
+  cfg.hijriOffset = Number(document.getElementById('inOffset').value);
+  for (var i = 0; i < cfg.prayers.length; i++) {
+    cfg.prayers[i].adhan = document.getElementById('ea_' + i).value || cfg.prayers[i].adhan;
+    cfg.prayers[i].iqama = Number(document.getElementById('ei_' + i).value) || 0;
+  }
+  saveCfg();
+  fitStage();
+  closeSettings();
+  tick();
+}
+
+function testAdhkar() {
+  closeSettings();
+  showOverlay('adhkarOverlay', 15000);
+}
+
+function resetAll() {
+  cfg = JSON.parse(JSON.stringify(DEFAULTS));
+  saveCfg();
+  fitStage();
+  openSettings();
+  tick();
+}
+
+setInterval(tick, 1000);
+tick();
+</script>
+</body>
+</html>
