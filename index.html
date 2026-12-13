@@ -568,6 +568,13 @@
             <input type="text" id="inPhone">
           </div>
           <div class="fld">
+            <label>مواقيت الكويت التلقائية اليومية</label>
+            <select id="inAutoKuwait">
+              <option value="1">مفعّلة (تحديث يومي تلقائي حسب الكويت)</option>
+              <option value="0">يدوية (حسب الأوقات المدخلة أدناه)</option>
+            </select>
+          </div>
+          <div class="fld">
             <label>اتجاه العرض</label>
             <select id="inRot">
               <option value="90">تدوير 90 درجة (حسب السهم)</option>
@@ -608,21 +615,33 @@
 </div>
 
 <script>
-var KEY = 'ghassan_mosque_tv_v18';
+var KEY = 'ghassan_mosque_tv_v19';
+var REMOTE_SIG_KEY = 'ghassan_mosque_remote_sig_v19';
+var PRAYER_CACHE_KEY = 'ghassan_mosque_kuwait_cache_v19';
+
 var DEFAULTS = {
   mosqueName: 'غسان العيسى',
   contactPhone: '99892957',
   rotation: 90,
+  autoKuwaitTimes: true,
   manualHijri: '',
   manualGreg: '',
   hijriOffset: 0,
+  tuneMinutes: {
+    fajr: 0,
+    shuruq: 0,
+    dhuhr: 0,
+    asr: 0,
+    maghrib: 0,
+    isha: 0
+  },
   prayers: [
-    { id: 'fajr', name: 'الفجر', adhan: '05:07', iqama: 20 },
+    { id: 'fajr', name: 'الفجر', adhan: '05:09', iqama: 20 },
     { id: 'shuruq', name: 'الشروق', adhan: '06:33', iqama: 0 },
-    { id: 'dhuhr', name: 'الظهر', adhan: '11:41', iqama: 20 },
+    { id: 'dhuhr', name: 'الظهر', adhan: '11:42', iqama: 20 },
     { id: 'asr', name: 'العصر', adhan: '14:32', iqama: 20 },
-    { id: 'maghrib', name: 'المغرب', adhan: '16:50', iqama: 10 },
-    { id: 'isha', name: 'العشاء', adhan: '18:12', iqama: 10 }
+    { id: 'maghrib', name: 'المغرب', adhan: '16:51', iqama: 10 },
+    { id: 'isha', name: 'العشاء', adhan: '18:13', iqama: 10 }
   ]
 };
 
@@ -638,9 +657,9 @@ function loadCfg() {
     if (raw) {
       var parsed = JSON.parse(raw);
       if (parsed && parsed.prayers && parsed.prayers.length === 6) {
-        if (typeof parsed.contactPhone !== 'string') {
-          parsed.contactPhone = DEFAULTS.contactPhone;
-        }
+        if (typeof parsed.contactPhone !== 'string') parsed.contactPhone = DEFAULTS.contactPhone;
+        if (typeof parsed.autoKuwaitTimes !== 'boolean') parsed.autoKuwaitTimes = true;
+        if (!parsed.tuneMinutes) parsed.tuneMinutes = JSON.parse(JSON.stringify(DEFAULTS.tuneMinutes));
         return parsed;
       }
     }
@@ -657,6 +676,7 @@ function saveCfg() {
 var cfg = loadCfg();
 var lastEvent = '';
 var overlayTimer = null;
+var lastKuwaitDay = '';
 
 function fitStage() {
   var vw = window.innerWidth || document.documentElement.clientWidth || 1280;
@@ -679,6 +699,12 @@ function pad(n) {
   return n < 10 ? '0' + n : '' + n;
 }
 
+function cleanHHMM(str) {
+  var m = toEn(String(str || '')).match(/(\d{1,2}):(\d{2})/);
+  if (!m) return '';
+  return pad(Number(m[1]) % 24) + ':' + pad(Number(m[2]) % 60);
+}
+
 function fmt12(t) {
   var parts = t.split(':');
   var h = Number(parts[0]) % 12 || 12;
@@ -689,9 +715,138 @@ function fmt12(t) {
 function addMin(t, mins) {
   var parts = t.split(':');
   var total = Number(parts[0]) * 60 + Number(parts[1]) + Number(mins);
-  var nh = Math.floor(total / 60) % 24;
+  total = ((total % 1440) + 1440) % 1440;
+  var nh = Math.floor(total / 60);
   var nm = total % 60;
   return pad(nh) + ':' + pad(nm);
+}
+
+function getKuwaitNow() {
+  var now = new Date();
+  var utcMs = now.getTime() + (now.getTimezoneOffset() * 60000);
+  return new Date(utcMs + (3 * 3600000));
+}
+
+function getDayStamp(d) {
+  return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+}
+
+function httpGetJson(url, cb) {
+  try {
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', url, true);
+    xhr.timeout = 10000;
+    xhr.onreadystatechange = function() {
+      if (xhr.readyState === 4) {
+        if (xhr.status >= 200 && xhr.status < 300 && xhr.responseText) {
+          try {
+            cb(JSON.parse(xhr.responseText));
+          } catch (e) {}
+        }
+      }
+    };
+    xhr.send(null);
+  } catch (e) {}
+}
+
+function applyRemoteConfig(remote) {
+  if (!remote || typeof remote !== 'object') return;
+  var sig = JSON.stringify(remote);
+  var prevSig = '';
+  try { prevSig = localStorage.getItem(REMOTE_SIG_KEY) || ''; } catch (e) {}
+  if (sig === prevSig) return;
+
+  if (typeof remote.mosqueName === 'string' && remote.mosqueName) cfg.mosqueName = remote.mosqueName;
+  if (typeof remote.contactPhone === 'string') cfg.contactPhone = toEn(remote.contactPhone);
+  if (typeof remote.rotation === 'number') cfg.rotation = remote.rotation;
+  if (typeof remote.autoKuwaitTimes === 'boolean') cfg.autoKuwaitTimes = remote.autoKuwaitTimes;
+  if (typeof remote.manualHijri === 'string') cfg.manualHijri = remote.manualHijri;
+  if (typeof remote.manualGreg === 'string') cfg.manualGreg = remote.manualGreg;
+  if (typeof remote.hijriOffset === 'number') cfg.hijriOffset = remote.hijriOffset;
+
+  if (remote.tuneMinutes && typeof remote.tuneMinutes === 'object') {
+    for (var tk in DEFAULTS.tuneMinutes) {
+      if (typeof remote.tuneMinutes[tk] === 'number') {
+        cfg.tuneMinutes[tk] = remote.tuneMinutes[tk];
+      }
+    }
+  }
+
+  for (var i = 0; i < cfg.prayers.length; i++) {
+    var id = cfg.prayers[i].id;
+    if (remote.iqama && typeof remote.iqama[id] === 'number') {
+      cfg.prayers[i].iqama = remote.iqama[id];
+    }
+    if (!cfg.autoKuwaitTimes && remote.manualAdhan && remote.manualAdhan[id]) {
+      var fixed = cleanHHMM(remote.manualAdhan[id]);
+      if (fixed) cfg.prayers[i].adhan = fixed;
+    }
+  }
+
+  try { localStorage.setItem(REMOTE_SIG_KEY, sig); } catch (e) {}
+  saveCfg();
+  fitStage();
+  if (cfg.autoKuwaitTimes) {
+    lastKuwaitDay = '';
+    fetchKuwaitTimes(true);
+  }
+  tick();
+}
+
+function fetchRemoteConfig() {
+  httpGetJson('config.json?ts=' + new Date().getTime(), applyRemoteConfig);
+}
+
+function applyKuwaitTimings(timings, stamp) {
+  if (!timings || !cfg.autoKuwaitTimes) return;
+  var map = {
+    fajr: cleanHHMM(timings.Fajr),
+    shuruq: cleanHHMM(timings.Sunrise),
+    dhuhr: cleanHHMM(timings.Dhuhr),
+    asr: cleanHHMM(timings.Asr),
+    maghrib: cleanHHMM(timings.Maghrib),
+    isha: cleanHHMM(timings.Isha)
+  };
+  if (!map.fajr || !map.maghrib) return;
+  for (var i = 0; i < cfg.prayers.length; i++) {
+    var p = cfg.prayers[i];
+    if (map[p.id]) {
+      var tune = (cfg.tuneMinutes && typeof cfg.tuneMinutes[p.id] === 'number') ? cfg.tuneMinutes[p.id] : 0;
+      p.adhan = addMin(map[p.id], tune);
+    }
+  }
+  lastKuwaitDay = stamp;
+  try {
+    localStorage.setItem(PRAYER_CACHE_KEY, JSON.stringify({ stamp: stamp, timings: timings }));
+  } catch (e) {}
+  saveCfg();
+  tick();
+}
+
+function fetchKuwaitTimes(force) {
+  if (!cfg.autoKuwaitTimes) return;
+  var kNow = getKuwaitNow();
+  var stamp = getDayStamp(kNow);
+  if (!force && lastKuwaitDay === stamp) return;
+
+  try {
+    var cachedRaw = localStorage.getItem(PRAYER_CACHE_KEY);
+    if (cachedRaw) {
+      var cached = JSON.parse(cachedRaw);
+      if (cached && cached.stamp === stamp && cached.timings) {
+        applyKuwaitTimings(cached.timings, stamp);
+        if (!force) return;
+      }
+    }
+  } catch (e) {}
+
+  var dParam = pad(kNow.getDate()) + '-' + pad(kNow.getMonth() + 1) + '-' + kNow.getFullYear();
+  var url = 'https://api.aladhan.com/v1/timingsByCity/' + dParam + '?city=Kuwait%20City&country=Kuwait&method=9&ts=' + new Date().getTime();
+  httpGetJson(url, function(res) {
+    if (res && res.data && res.data.timings) {
+      applyKuwaitTimings(res.data.timings, stamp);
+    }
+  });
 }
 
 function updateDates(now) {
@@ -741,11 +896,15 @@ function hideOverlays() {
 var blinkPhase = false;
 function tick() {
   try {
-    var now = new Date();
+    var now = getKuwaitNow();
     var h = now.getHours();
     var m = now.getMinutes();
     var s = now.getSeconds();
     blinkPhase = !blinkPhase;
+
+    if (cfg.autoKuwaitTimes && getDayStamp(now) !== lastKuwaitDay) {
+      fetchKuwaitTimes(false);
+    }
 
     document.getElementById('mosqueNameEl').textContent = cfg.mosqueName;
     document.getElementById('clockEl').textContent = pad(h % 12 || 12) + ':' + pad(m) + ':' + pad(s);
@@ -850,6 +1009,7 @@ setInterval(function() {
 function openSettings() {
   document.getElementById('inMosque').value = cfg.mosqueName;
   document.getElementById('inPhone').value = cfg.contactPhone || '';
+  document.getElementById('inAutoKuwait').value = cfg.autoKuwaitTimes ? '1' : '0';
   document.getElementById('inRot').value = String(cfg.rotation);
   document.getElementById('inHijri').value = cfg.manualHijri;
   document.getElementById('inGreg').value = cfg.manualGreg;
@@ -874,6 +1034,7 @@ function closeSettings() {
 function saveSettings() {
   cfg.mosqueName = document.getElementById('inMosque').value || 'غسان العيسى';
   cfg.contactPhone = toEn(document.getElementById('inPhone').value || '');
+  cfg.autoKuwaitTimes = document.getElementById('inAutoKuwait').value === '1';
   cfg.rotation = Number(document.getElementById('inRot').value);
   cfg.manualHijri = document.getElementById('inHijri').value;
   cfg.manualGreg = document.getElementById('inGreg').value;
@@ -894,13 +1055,19 @@ function testAdhkar() {
 }
 
 function resetAll() {
+  try { localStorage.removeItem(REMOTE_SIG_KEY); } catch (e) {}
   cfg = JSON.parse(JSON.stringify(DEFAULTS));
   saveCfg();
   fitStage();
   openSettings();
+  fetchKuwaitTimes(true);
   tick();
 }
 
+fetchRemoteConfig();
+fetchKuwaitTimes(false);
+setInterval(fetchRemoteConfig, 120000);
+setInterval(function() { fetchKuwaitTimes(false); }, 1800000);
 setInterval(tick, 1000);
 tick();
 </script>

@@ -1,0 +1,32 @@
+{
+  "mosqueName": "غسان العيسى",
+  "contactPhone": "99892957",
+  "rotation": 90,
+  "autoKuwaitTimes": true,
+  "iqama": {
+    "fajr": 20,
+    "dhuhr": 20,
+    "asr": 20,
+    "maghrib": 10,
+    "isha": 10
+  },
+  "tuneMinutes": {
+    "fajr": 0,
+    "shuruq": 0,
+    "dhuhr": 0,
+    "asr": 0,
+    "maghrib": 0,
+    "isha": 0
+  },
+  "manualAdhan": {
+    "fajr": "05:09",
+    "shuruq": "06:33",
+    "dhuhr": "11:42",
+    "asr": "14:32",
+    "maghrib": "16:51",
+    "isha": "18:13"
+  },
+  "manualHijri": "",
+  "manualGreg": "",
+  "hijriOffset": 0
+}
