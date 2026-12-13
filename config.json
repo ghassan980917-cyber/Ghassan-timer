@@ -4,14 +4,14 @@
   "rotation": 90,
   "autoKuwaitTimes": true,
   "iqama": {
-    "fajr": 15,
-    "dhuhr": 15,
+    "fajr": 20,
+    "dhuhr": 20,
     "asr": 20,
-    "maghrib": 8,
-    "isha": 15
+    "maghrib": 10,
+    "isha": 10
   },
   "tuneMinutes": {
-    "fajr": 0,
+    "fajr": -1,
     "shuruq": 0,
     "dhuhr": 0,
     "asr": 0,
