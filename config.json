@@ -4,11 +4,11 @@
   "rotation": 90,
   "autoKuwaitTimes": true,
   "iqama": {
-    "fajr": 20,
-    "dhuhr": 20,
+    "fajr": 15,
+    "dhuhr": 15,
     "asr": 20,
-    "maghrib": 10,
-    "isha": 10
+    "maghrib": 8,
+    "isha": 15
   },
   "tuneMinutes": {
     "fajr": 0,
@@ -19,7 +19,7 @@
     "isha": 0
   },
   "manualAdhan": {
-    "fajr": "05:09",
+    "fajr": "05:08",
     "shuruq": "06:33",
     "dhuhr": "11:42",
     "asr": "14:32",
