@@ -267,7 +267,15 @@
     direction: ltr;
   }
 
-  .cd-time.iqama-single {
+  .cd-time.iqama-mmss {
+    font-size: 62px;
+    line-height: 1.05;
+    color: #c62828;
+    margin-top: 4px;
+    letter-spacing: 1px;
+  }
+
+  .cd-time.iqama-last-sec {
     font-size: 92px;
     line-height: 1.0;
     color: #c62828;
@@ -441,7 +449,6 @@
     color: #0c5449;
   }
 
-  /* TV-Friendly Settings Modal */
   .modal {
     display: none;
     position: absolute;
@@ -637,7 +644,7 @@
         </div>
         <div class="clock-text" id="clockEl">00:00:00</div>
         <div class="day-pill" id="dayEl">الأحد</div>
-        <div class="dates-line" id="datesEl">04 رجب 1448 | 13 ديسمبر 2026</div>
+        <div class="dates-line" id="datesEl">12 رجب 1448 | 21 ديسمبر 2026</div>
       </div>
 
       <div class="table-section">
@@ -708,7 +715,6 @@
         </ul>
       </div>
 
-      <!-- TV-Friendly Settings Modal -->
       <div class="modal" id="settingsModal">
         <div class="modal-card">
           <h2>إعدادات المؤقتة (التحكم بالريموت)</h2>
@@ -789,9 +795,17 @@ var tempIqamaOffsets = [20, 0, 15, 15, 10, 15];
 var tempHijriOffset = 0;
 var manualOverlayUntil = 0;
 
+function toWesternDigits(str) {
+  return String(str).replace(/[\u0660-\u0669]/g, function(d) {
+    return d.charCodeAt(0) - 0x0660;
+  }).replace(/[\u06F0-\u06F9]/g, function(d) {
+    return d.charCodeAt(0) - 0x06F0;
+  });
+}
+
 function loadState() {
   try {
-    var raw = localStorage.getItem("muaqita_ghassan_v4");
+    var raw = localStorage.getItem("muaqita_ghassan_v5");
     if (raw) {
       var parsed = JSON.parse(raw);
       for (var k in parsed) {
@@ -803,7 +817,7 @@ function loadState() {
 
 function persistState() {
   try {
-    localStorage.setItem("muaqita_ghassan_v4", JSON.stringify(state));
+    localStorage.setItem("muaqita_ghassan_v5", JSON.stringify(state));
   } catch (e) {}
 }
 
@@ -887,12 +901,13 @@ function getHijriString(dateObj, offsetDays) {
     var parts = fmt.formatToParts(d);
     var day = "", month = "", year = "";
     for (var i = 0; i < parts.length; i++) {
-      if (parts[i].type === "day") day = parts[i].value;
+      if (parts[i].type === "day") day = toWesternDigits(parts[i].value);
       if (parts[i].type === "month") month = parts[i].value;
-      if (parts[i].type === "year") year = parts[i].value;
+      if (parts[i].type === "year") year = toWesternDigits(parts[i].value);
     }
     if (day && month && year) {
-      return day + " " + month + " " + year;
+      var dayPadded = day.length === 1 ? ("0" + day) : day;
+      return dayPadded + " " + month + " " + year;
     }
   } catch (e) {}
 
@@ -954,7 +969,7 @@ function tick() {
   document.getElementById("dayEl").textContent = AR_DAYS[now.getDay()];
   var hStr = getHijriString(now, parseInt(state.hijriOffset, 10) || 0);
   var gStr = pad2(now.getDate()) + " " + GREG_MONTHS[now.getMonth()] + " " + now.getFullYear();
-  document.getElementById("datesEl").textContent = hStr + " | " + gStr;
+  document.getElementById("datesEl").textContent = toWesternDigits(hStr + " | " + gStr);
 
   var prayers = getTodayPrayers(now);
   var nowSecs = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
@@ -996,9 +1011,15 @@ function tick() {
     activeRow = iqamaPrayerIdx;
     cdCircle.className = "countdown-circle iqama-mode";
     cdLabel.textContent = "المتبقي لإقامة " + PRAYER_NAMES[iqamaPrayerIdx];
-    var remMins = Math.ceil(iqamaDiffSecs / 60);
-    cdTime.textContent = remMins;
-    cdTime.className = "cd-time iqama-single";
+    if (iqamaDiffSecs >= 60) {
+      var remM = Math.floor(iqamaDiffSecs / 60);
+      var remS = iqamaDiffSecs % 60;
+      cdTime.textContent = pad2(remM) + ":" + pad2(remS);
+      cdTime.className = "cd-time iqama-mmss";
+    } else {
+      cdTime.textContent = pad2(iqamaDiffSecs);
+      cdTime.className = "cd-time iqama-last-sec";
+    }
   } else {
     cdCircle.className = "countdown-circle";
     cdTime.className = "cd-time";
@@ -1098,7 +1119,6 @@ function buildEditRows() {
     html += '<div class="adj-row">';
     html += '<div class="adj-cell adj-pname" style="width:20%;">' + PRAYER_NAMES[i] + '</div>';
 
-    // Adhan +/-
     html += '<div class="adj-cell" style="width:40%;">';
     html += '<div class="step-box">';
     html += '<button type="button" class="step-btn minus tv-focus" id="btnAdhanMinus' + i + '" onclick="stepAdhan(' + i + ',-1)">-</button>';
@@ -1106,7 +1126,6 @@ function buildEditRows() {
     html += '<button type="button" class="step-btn tv-focus" id="btnAdhanPlus' + i + '" onclick="stepAdhan(' + i + ',1)">+</button>';
     html += '</div></div>';
 
-    // Iqama +/-
     html += '<div class="adj-cell" style="width:40%;">';
     if (i === 1) {
       html += '<span style="color:#888;font-size:20px;">لا توجد إقامة</span>';
@@ -1168,17 +1187,15 @@ function saveSettings() {
 }
 
 function resetAll() {
-  try { localStorage.removeItem("muaqita_ghassan_v4"); } catch (e) {}
+  try { localStorage.removeItem("muaqita_ghassan_v5"); } catch (e) {}
   location.reload();
 }
 
-// TV Remote D-Pad / Keyboard Navigation Support
 document.addEventListener("keydown", function(e) {
   var modal = document.getElementById("settingsModal");
   var isOpen = modal.className.indexOf("show") !== -1;
   var key = e.keyCode || e.which;
 
-  // Back / Escape button on TV remote
   if (key === 27 || key === 461 || key === 10009 || key === 8) {
     if (document.activeElement && document.activeElement.tagName === "INPUT" && key === 8) return;
     if (isOpen) {
@@ -1189,7 +1206,6 @@ document.addEventListener("keydown", function(e) {
   }
 
   if (!isOpen) {
-    // OK / Enter / Menu opens settings from TV remote
     if (key === 13 || key === 32 || key === 93) {
       e.preventDefault();
       openSettings();
@@ -1197,7 +1213,6 @@ document.addEventListener("keydown", function(e) {
     return;
   }
 
-  // Spatial navigation inside settings modal for TV remote arrows
   if (key === 37 || key === 38 || key === 39 || key === 40) {
     var focusables = Array.prototype.slice.call(modal.querySelectorAll(".tv-focus"));
     if (!focusables.length) return;
@@ -1208,7 +1223,6 @@ document.addEventListener("keydown", function(e) {
       focusables[0].focus();
       return;
     }
-    // In RTL: Right (39) moves backward in DOM, Left (37) moves forward in DOM
     if (key === 37) {
       e.preventDefault();
       focusables[(idx + 1) % focusables.length].focus();
