@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>مؤقتة الأذان - مسجد غسان العيسى</title>
+<style>
+:root{--bg-out:#083d35;--bg-in:#fdfaf2;--bg-card:#fff;--pri:#0c5449;--gold:#c99a2e;--gold-lt:#fdf3d7;--txt:#0d2229;--adh:#c62828;--iqa:#0b6e4f;--tk-bg:#083d35;--tk-txt:#ffe082;--pat:rgba(201,154,46,.08)}
+body.theme-royal{--bg-out:#091326;--bg-in:#0e1c36;--bg-card:#152647;--pri:#e6c15c;--gold:#d4af37;--gold-lt:#1c3159;--txt:#fff;--adh:#ff6b6b;--iqa:#4ade80;--tk-bg:#070e1d;--tk-txt:#ffd54f;--pat:rgba(212,175,55,.07)}
+body.theme-damask{--bg-out:#4a1c17;--bg-in:#fbf6ee;--bg-card:#fff;--pri:#6d2922;--gold:#b8860b;--gold-lt:#f5e6cc;--txt:#2c1810;--adh:#b71c1c;--iqa:#1b5e20;--tk-bg:#4a1c17;--tk-txt:#ffecb3;--pat:rgba(109,41,34,.06)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Amiri","Traditional Arabic","Sakkal Majalla",Tahoma,Arial,sans-serif}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg-out);direction:ltr}
+#stage{position:fixed;top:0;left:0;width:720px;height:1280px;background:var(--bg-out);padding:14px;direction:rtl;transform-origin:center center}
+.outer-frame{width:100%;height:100%;background:var(--bg-card);border:6px solid var(--gold);border-radius:28px;padding:8px;position:relative;box-shadow:inset 0 0 0 3px var(--bg-out)}
+.inner-frame{width:100%;height:100%;border:2px solid var(--pri);border-radius:20px;padding:14px 20px 8px;position:relative;overflow:hidden;background-color:var(--bg-in);background-image:radial-gradient(circle at 0 0,transparent 22px,var(--pat) 23px,var(--pat) 26px,transparent 27px),radial-gradient(circle at 100% 0,transparent 22px,var(--pat) 23px,var(--pat) 26px,transparent 27px),radial-gradient(circle at 0 100%,transparent 22px,var(--pat) 23px,var(--pat) 26px,transparent 27px),radial-gradient(circle at 100% 100%,transparent 22px,var(--pat) 23px,var(--pat) 26px,transparent 27px)}
+.corn{position:absolute;width:44px;height:44px;pointer-events:none;z-index:5}
+.c-tr{top:6px;right:6px}.c-tl{top:6px;left:6px;transform:scaleX(-1)}.c-br{bottom:6px;right:6px;transform:scaleY(-1)}.c-bl{bottom:6px;left:6px;transform:scale(-1,-1)}
+.set-btn{position:absolute;top:16px;left:16px;width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);background:var(--bg-card);color:var(--pri);font-size:24px;line-height:38px;text-align:center;cursor:pointer;z-index:25;opacity:.7}
+.adh-btn{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:2px solid var(--gold);background:var(--bg-card);color:var(--pri);font-size:20px;font-weight:bold;line-height:38px;text-align:center;cursor:pointer;z-index:25;opacity:.7}
+.top-sec{text-align:center;height:300px;padding-top:2px}
+.arch{display:inline-block;background:var(--gold-lt);border:3px double var(--gold);border-radius:40px 40px 16px 16px;padding:6px 44px 8px;margin-bottom:6px;box-shadow:0 3px 10px rgba(0,0,0,.08)}
+.m-sub{font-size:22px;color:var(--gold);font-weight:bold;line-height:24px}
+.star{display:inline-block;margin:0 10px;color:var(--gold)}
+.m-tit{font-size:46px;font-weight:bold;color:var(--pri);line-height:1.1}
+.clk{font-family:Tahoma,Arial,sans-serif;font-size:84px;font-weight:bold;color:var(--txt);direction:ltr;line-height:1.05;letter-spacing:2px;margin:4px 0}
+.day-p{display:inline-block;background:var(--gold-lt);border:2px solid var(--gold);color:var(--pri);font-size:32px;font-weight:bold;padding:1px 34px;border-radius:24px;margin-bottom:4px}
+.dts{font-size:35px;font-weight:bold;color:var(--txt);line-height:1.2}
+.tbl-sec{height:544px;margin-top:6px}
+.tbl-hd{display:table;width:100%;table-layout:fixed;background:var(--gold-lt);border:2px solid var(--gold);border-radius:16px;padding:8px 0;text-align:center;font-size:32px;font-weight:bold;margin-bottom:8px}
+.tbl-hd span{display:table-cell;vertical-align:middle}
+.p-row{display:table;width:100%;table-layout:fixed;height:73px;margin-bottom:6px;border-radius:16px;border:2px solid rgba(201,154,46,.28);text-align:center;background:var(--bg-card)}
+.p-row.act{background:var(--gold-lt);border:3px solid var(--gold);box-shadow:0 2px 8px rgba(201,154,46,.25)}
+.p-row.blk{opacity:.25}
+.p-row span{display:table-cell;vertical-align:middle;font-weight:bold}
+.c-adh{font-family:Tahoma,Arial,sans-serif;color:var(--adh);font-size:42px;direction:ltr}
+.c-nam{color:var(--txt);font-size:42px}
+.c-iqa{font-family:Tahoma,Arial,sans-serif;color:var(--iqa);font-size:42px;direction:ltr}
+.c-dash{color:var(--gold);font-size:32px;letter-spacing:3px}
+.bot-inf{height:236px;display:table;width:100%;table-layout:fixed;margin-top:4px}
+.cir-cell{display:table-cell;width:54%;vertical-align:middle;text-align:center}
+.cd-cir{width:224px;height:224px;margin:0 auto;border-radius:50%;border:6px solid var(--pri);background:var(--bg-card);box-shadow:0 0 0 4px var(--gold),inset 0 0 16px rgba(201,154,46,.18);padding-top:48px;text-align:center}
+.cd-lbl{font-size:24px;font-weight:bold;color:var(--txt);white-space:nowrap;margin-bottom:10px}
+.cd-tm{font-family:Tahoma,Arial,sans-serif;font-size:40px;font-weight:bold;color:var(--txt);direction:ltr}
+.cd-tm.mmss{font-size:56px;color:var(--adh);line-height:1.05}
+.cd-tm.last{font-size:84px;color:var(--adh);line-height:.95}
+.ph-cell{display:table-cell;width:46%;vertical-align:middle;text-align:center;padding-left:20px}
+.ph-txt{font-size:34px;font-weight:bold;color:var(--txt);margin-bottom:6px}
+@keyframes pBlink{0%,49%{opacity:1;transform:scale(1)}50%,100%{opacity:.18;transform:scale(.95)}}
+.ph-svg{width:118px;height:118px;margin:0 auto;animation:pBlink 1.2s infinite}
+.tk-bar{height:64px;width:100%;margin-top:6px;background:var(--tk-bg);border:2px solid var(--gold);border-radius:14px;overflow:hidden;position:relative;direction:rtl}
+@keyframes marq{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(50%,0,0)}}
+.tk-trk{display:inline-block;white-space:nowrap;line-height:60px;font-size:31px;font-weight:bold;color:var(--tk-txt);will-change:transform;animation:marq 55s linear infinite}
+.tk-sep{display:inline-block;color:var(--gold);margin:0 24px}
+.copy{font-family:Tahoma,Arial,sans-serif;height:28px;line-height:28px;margin-top:4px;text-align:center;font-size:17px;font-weight:bold;color:var(--pri);direction:ltr;letter-spacing:1px}
+.ov{display:none;position:absolute;top:0;left:0;right:0;bottom:0;background:var(--bg-in);border:8px double var(--gold);border-radius:18px;z-index:40;padding:28px 22px}
+.ov.show{display:block}
+@keyframes iqPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.98)}}
+.iq-box{margin-top:150px;background:var(--bg-card);border:4px solid var(--gold);border-radius:26px;padding:34px 20px;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.12);animation:iqPulse 1.8s infinite}
+.iq-art{width:280px;height:160px;margin:0 auto 18px}
+.iq-msg{font-size:46px;font-weight:bold;color:var(--pri);line-height:1.6}
+.iq-div{width:60%;height:3px;background:var(--gold);margin:18px auto;border-radius:2px}
+.iq-sub{font-size:34px;color:var(--adh);font-weight:bold}
+.adh-tit{text-align:center;font-size:36px;font-weight:bold;color:var(--pri);background:var(--gold-lt);border:2px solid var(--gold);border-radius:14px;padding:6px;margin-bottom:14px}
+.adh-lst{list-style:none;font-size:27px;line-height:1.6;color:var(--txt);font-weight:bold}
+.adh-lst li{margin-bottom:11px;padding-right:22px;position:relative}
+.adh-bul{position:absolute;right:0;color:var(--gold)}
+.cnt{font-family:Tahoma,Arial,sans-serif;display:inline-block;background:var(--adh);color:#fff;border-radius:50%;width:32px;height:32px;line-height:32px;text-align:center;font-size:18px;margin:0 4px}
+.note{font-size:21px;color:var(--pri)}
+.modal{display:none;position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.85);z-index:60;padding:16px;overflow-y:auto}
+.modal.show{display:block}
+.m-card{background:#fffdf8;border:4px solid #c99a2e;border-radius:16px;padding:16px;color:#111}
+.m-card h2{text-align:center;color:#0c5449;margin-bottom:10px;font-size:30px}
+.fld{margin-bottom:8px}
+.fld label{display:block;font-size:20px;font-weight:bold;margin-bottom:3px}
+.fld input,.fld select{font-family:Tahoma,Arial,sans-serif;width:100%;padding:7px;font-size:19px;border:2px solid #999;border-radius:8px}
+.pm-row{display:table;width:100%;table-layout:fixed;background:#fdf6e3;border:1px solid #c99a2e;border-radius:10px;padding:6px 4px;margin-bottom:6px;text-align:center}
+.pm-c{display:table-cell;vertical-align:middle}
+.pm-n{font-size:24px;font-weight:bold;color:#0c5449}
+.pm-b{font-family:Tahoma,Arial,sans-serif;width:38px;height:38px;font-size:24px;font-weight:bold;border:none;border-radius:8px;background:#0c5449;color:#fff;cursor:pointer;vertical-align:middle}
+.pm-v{font-family:Tahoma,Arial,sans-serif;display:inline-block;width:68px;font-size:21px;font-weight:bold;text-align:center;vertical-align:middle}
+.b-grd{display:table;width:100%;table-layout:fixed;margin-top:12px}
+.b-cel{display:table-cell;padding:0 3px}
+.b-cel button{width:100%;padding:11px 4px;font-size:20px;font-weight:bold;border:none;border-radius:8px;color:#fff;cursor:pointer}
+.tv-focus{outline:4px solid #d32f2f!important;box-shadow:0 0 12px #ffeb3b!important}
+.hint-box{background:#e8f5e9;border:1px solid #0c5449;border-radius:8px;padding:8px;font-size:17px;color:#0c5449;margin-bottom:8px;text-align:center;font-weight:bold}
+</style>
+</head>
+<body>
+<div id="stage"><div class="outer-frame"><div class="inner-frame">
+<svg class="corn c-tr" viewBox="0 0 50 50"><path d="M2,2 L48,2 L48,10 C28,10 10,28 10,48 L2,48 Z" fill="#c99a2e"/><circle cx="22" cy="22" r="4" fill="#c99a2e"/></svg>
+<svg class="corn c-tl" viewBox="0 0 50 50"><path d="M2,2 L48,2 L48,10 C28,10 10,28 10,48 L2,48 Z" fill="#c99a2e"/><circle cx="22" cy="22" r="4" fill="#c99a2e"/></svg>
+<svg class="corn c-br" viewBox="0 0 50 50"><path d="M2,2 L48,2 L48,10 C28,10 10,28 10,48 L2,48 Z" fill="#c99a2e"/><circle cx="22" cy="22" r="4" fill="#c99a2e"/></svg>
+<svg class="corn c-bl" viewBox="0 0 50 50"><path d="M2,2 L48,2 L48,10 C28,10 10,28 10,48 L2,48 Z" fill="#c99a2e"/><circle cx="22" cy="22" r="4" fill="#c99a2e"/></svg>
+
+<button class="set-btn" onclick="openSettings()" title="الإعدادات">⚙</button>
+<button class="adh-btn" onclick="triggerAdhkar()" title="عرض الأذكار فوراً">أذكار</button>
+
+<div class="top-sec">
+  <div class="arch">
+    <div class="m-sub"><span class="star">✦</span>مسجد<span class="star">✦</span></div>
+    <div class="m-tit" id="mosqueNameEl">غسان العيسى</div>
+  </div>
+  <div class="clk" id="clockEl">00:00:00</div>
+  <div class="day-p" id="dayEl">الأربعاء</div>
+  <div class="dts" id="datesEl">14 رجب 1448 | 23 ديسمبر 2026</div>
+</div>
+
+<div class="tbl-sec">
+  <div class="tbl-hd">
+    <span style="color:var(--adh);">الأذان</span>
+    <span style="color:var(--txt);">الصلاة</span>
+    <span style="color:var(--iqa);">الإقامة</span>
+  </div>
+  <div id="rowsContainer"></div>
+</div>
+
+<div class="bot-inf">
+  <div class="cir-cell">
+    <div class="cd-cir">
+      <div class="cd-lbl" id="cdLabelEl">المتبقي لصلاة الفجر</div>
+      <div class="cd-tm" id="cdTimeEl">00:00:00</div>
+    </div>
+  </div>
+  <div class="ph-cell">
+    <div style="display:inline-block;text-align:center;">
+      <div class="ph-txt">أغلق الهاتف</div>
+      <div class="ph-svg">
+        <svg width="118" height="118" viewBox="0 0 120 120">
+          <rect x="31" y="8" width="58" height="104" rx="11" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+          <rect x="37" y="20" width="46" height="76" rx="4" fill="#38bdf8"/>
+          <rect x="41" y="26" width="16" height="16" rx="3" fill="#fde047"/>
+          <rect x="63" y="26" width="16" height="16" rx="3" fill="#4ade80"/>
+          <rect x="41" y="48" width="16" height="16" rx="3" fill="#fb923c"/>
+          <rect x="63" y="48" width="16" height="16" rx="3" fill="#f472b6"/>
+          <rect x="41" y="72" width="38" height="16" rx="4" fill="#0284c7"/>
+          <line x1="18" y1="18" x2="102" y2="102" stroke="#fff" stroke-width="15" stroke-linecap="round"/>
+          <line x1="102" y1="18" x2="18" y2="102" stroke="#fff" stroke-width="15" stroke-linecap="round"/>
+          <line x1="18" y1="18" x2="102" y2="102" stroke="#dc2626" stroke-width="9" stroke-linecap="round"/>
+          <line x1="102" y1="18" x2="18" y2="102" stroke="#dc2626" stroke-width="9" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="tk-bar"><div class="tk-trk">
+  <span>﴿ إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا ﴾<span class="tk-sep">❖</span>﴿ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ ﴾<span class="tk-sep">❖</span>﴿ قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ﴾<span class="tk-sep">❖</span>﴿ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ﴾<span class="tk-sep">❖</span>﴿ قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ﴾<span class="tk-sep">❖</span></span><span>﴿ إِنَّ الصَّلَاةَ كَانَتْ عَلَى الْمُؤْمِنِينَ كِتَابًا مَّوْقُوتًا ﴾<span class="tk-sep">❖</span>﴿ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ ﴾<span class="tk-sep">❖</span>﴿ قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ﴾<span class="tk-sep">❖</span>﴿ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ﴾<span class="tk-sep">❖</span>﴿ قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ﴾<span class="tk-sep">❖</span></span>
+</div></div>
+
+<div class="copy">&copy; GHASSAN KHALIL | 99892957</div>
+
+<div class="ov" id="iqamaOverlay" onclick="hideOverlays()">
+  <div class="iq-box">
+    <div class="iq-art">
+      <svg viewBox="0 0 280 160" width="280" height="160">
+        <path d="M100,45 Q140,8 180,45 Z" fill="#c99a2e"/>
+        <rect x="138" y="2" width="4" height="12" fill="#c99a2e"/>
+        <circle cx="140" cy="4" r="3" fill="#c99a2e"/>
+        <line x1="25" y1="145" x2="255" y2="145" stroke="#c99a2e" stroke-width="5" stroke-linecap="round"/>
+        <g fill="#0c5449">
+          <circle cx="140" cy="64" r="10"/><path d="M124,96 Q140,76 156,96 L152,135 L128,135 Z"/>
+          <circle cx="65" cy="82" r="9"/><path d="M51,110 Q65,93 79,110 L76,142 L54,142 Z"/>
+          <circle cx="102" cy="82" r="9"/><path d="M88,110 Q102,93 116,110 L113,142 L91,142 Z"/>
+          <circle cx="140" cy="82" r="9"/><path d="M126,110 Q140,93 154,110 L151,142 L129,142 Z"/>
+          <circle cx="178" cy="82" r="9"/><path d="M164,110 Q178,93 192,110 L189,142 L167,142 Z"/>
+          <circle cx="215" cy="82" r="9"/><path d="M201,110 Q215,93 229,110 L226,142 L204,142 Z"/>
+        </g>
+        <g transform="translate(215,12)">
+          <rect x="12" y="4" width="26" height="44" rx="5" fill="#1e293b"/>
+          <rect x="15" y="9" width="20" height="32" rx="2" fill="#38bdf8"/>
+          <line x1="6" y1="8" x2="44" y2="44" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>
+          <line x1="44" y1="8" x2="6" y2="44" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+    <div class="iq-msg">يرجى إغلاق الهاتف النقال تماماً<br>وتسوية الصفوف وسدّ الخلل</div>
+    <div class="iq-div"></div>
+    <div class="iq-sub">«استووا ولا تختلفوا فتختلف قلوبكم»</div>
+  </div>
+</div>
+
+<div class="ov" id="adhkarOverlay" onclick="hideOverlays()">
+  <div class="adh-tit">أذكار ما بعد الصلاة المفروضة</div>
+  <ul class="adh-lst">
+    <li><span class="adh-bul">✦</span>أستغفر الله &nbsp;&nbsp; أستغفر الله &nbsp;&nbsp; أستغفر الله</li>
+    <li><span class="adh-bul">✦</span>اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام <span class="note">(رواه مسلم)</span></li>
+    <li><span class="adh-bul">✦</span>لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير</li>
+    <li><span class="adh-bul">✦</span>اللهم لا مانع لما أعطيت، ولا معطي لما منعت، ولا ينفع ذا الجد منك الجد <span class="note">(متفق عليه)</span></li>
+    <li><span class="adh-bul">✦</span>لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير ولا حول ولا قوة إلا بالله، لا إله إلا الله ولا نعبد إلا إياه له النعمة وله الفضل وله الثناء الحسن لا إله إلا الله مخلصين له الدين ولو كره الكافرون</li>
+    <li><span class="adh-bul">✦</span>سبحان الله <span class="cnt">33</span> والحمد لله <span class="cnt">33</span> والله أكبر <span class="cnt">33</span> ثم يتم المائة بقوله: لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير</li>
+    <li><span class="adh-bul">✦</span>قراءة سورة الإخلاص ﴿قل هو الله أحد﴾ — سورة الفلق ﴿قل أعوذ برب الفلق﴾ — سورة الناس ﴿قل أعوذ برب الناس﴾</li>
+    <li><span class="adh-bul">✦</span>قراءة آية الكرسي ﴿الله لا إله إلا هو الحي القيوم﴾</li>
+    <li><span class="adh-bul">✦</span>لا إله إلا الله وحده لا شريك له، له الملك وله الحمد يحيي ويميت وهو على كل شيء قدير <span class="note">(عشر مرات بعد المغرب والصبح)</span></li>
+    <li><span class="adh-bul">✦</span>اللهم إني أسألك علماً نافعاً ورزقاً طيباً وعملاً متقبلاً <span class="note">(بعد صلاة الفجر)</span></li>
+  </ul>
+</div>
+
+<div class="modal" id="settingsModal"><div class="m-card">
+  <h2>إعدادات مؤقتة المسجد</h2>
+  <div class="hint-box">اختصار الريموت للإمام: اضغط زر (1) أو (السهم الأيمن) لإظهار الأذكار فوراً بعد السلام، أو زر (0 / Back) لإخفائها</div>
+  <div class="fld"><label>الدولة / المدينة (بدون إنترنت)</label>
+    <select id="inCity" class="nav-item" onchange="onCityChange()">
+      <option value="kw">الكويت - مدينة الكويت</option>
+      <option value="sa_ry">السعودية - الرياض</option>
+      <option value="sa_mk">السعودية - مكة المكرمة</option>
+      <option value="sa_md">السعودية - المدينة المنورة</option>
+      <option value="ae_db">الإمارات - دبي</option>
+      <option value="ae_ad">الإمارات - أبوظبي</option>
+      <option value="qa">قطر - الدوحة</option>
+      <option value="bh">البحرين - المنامة</option>
+      <option value="om">عُمان - مسقط</option>
+      <option value="eg_ca">مصر - القاهرة</option>
+      <option value="sy_dm">سوريا - دمشق</option>
+      <option value="jo_am">الأردن - عمّان</option>
+      <option value="in_dl">الهند - نيودلهي</option>
+      <option value="in_mb">الهند - مومباي</option>
+    </select>
+  </div>
+  <div class="fld"><label>التصميم والألوان</label>
+    <select id="inTheme" class="nav-item">
+      <option value="emerald">الزمردي والذهبي (الكلاسيكي)</option>
+      <option value="royal">الملكي الكحلي والذهبي (ليلي)</option>
+      <option value="damask">الدمشقي العاجي والنحاسي</option>
+    </select>
+  </div>
+  <div class="fld"><label>اسم المسجد</label><input type="text" id="inMosque" class="nav-item"></div>
+  <div class="fld"><label>اتجاه الشاشة</label>
+    <select id="inRot" class="nav-item">
+      <option value="0">طولي مباشر بدون تدوير</option>
+      <option value="90">تدوير 90 درجة</option>
+      <option value="270">تدوير 270 درجة</option>
+    </select>
+  </div>
+  <div class="fld"><label>التوقيت الاحتياطي التلقائي للأذكار (بعد الإقامة إذا لم يُضغط الزر)</label>
+    <select id="inAutoAdh" class="nav-item">
+      <option value="5">بعد 5 دقائق من الإقامة (تستمر 3 دقائق)</option>
+      <option value="6">بعد 6 دقائق من الإقامة (تستمر 3 دقائق)</option>
+      <option value="7">بعد 7 دقائق من الإقامة (تستمر 3 دقائق)</option>
+      <option value="8">بعد 8 دقائق من الإقامة (تستمر 3 دقائق)</option>
+      <option value="10">بعد 10 دقائق من الإقامة (تستمر 3 دقائق)</option>
+      <option value="0">يدوي فقط (بالضغط على زر الريموت)</option>
+    </select>
+  </div>
+  <div id="editPrayers"></div>
+  <div class="fld"><label>تعديل أيام التاريخ الهجري</label>
+    <select id="inOffset" class="nav-item"><option value="-2">-2</option><option value="-1">-1</option><option value="0">0</option><option value="1">+1</option><option value="2">+2</option></select>
+  </div>
+  <div class="b-grd">
+    <div class="b-cel"><button class="nav-item" style="background:#0c5449;" onclick="saveSettings()">حفظ</button></div>
+    <div class="b-cel"><button class="nav-item" style="background:#c99a2e;color:#111;" onclick="testAdhkar()">الأذكار</button></div>
+    <div class="b-cel"><button class="nav-item" style="background:#b71c1c;" onclick="resetAll()">افتراضي</button></div>
+    <div class="b-cel"><button class="nav-item" style="background:#455a64;" onclick="closeSettings()">إغلاق</button></div>
+  </div>
+</div></div>
+
+</div></div></div>
+<script>
+var CITIES={kw:{lat:29.3759,lon:47.9774,tz:3,fajr:18,isha:17.5},sa_ry:{lat:24.7136,lon:46.6753,tz:3,fajr:18.5,isha:90},sa_mk:{lat:21.4225,lon:39.8262,tz:3,fajr:18.5,isha:90},sa_md:{lat:24.4672,lon:39.6024,tz:3,fajr:18.5,isha:90},ae_db:{lat:25.2048,lon:55.2708,tz:4,fajr:18.2,isha:18.2},ae_ad:{lat:24.4539,lon:54.3773,tz:4,fajr:18.2,isha:18.2},qa:{lat:25.2854,lon:51.531,tz:3,fajr:18,isha:90},bh:{lat:26.2285,lon:50.586,tz:3,fajr:18,isha:18},om:{lat:23.588,lon:58.3829,tz:4,fajr:18,isha:18},eg_ca:{lat:30.0444,lon:31.2357,tz:2,fajr:19.5,isha:17.5},sy_dm:{lat:33.5138,lon:36.2765,tz:3,fajr:18,isha:17.5},jo_am:{lat:31.9454,lon:35.9284,tz:3,fajr:18,isha:18},in_dl:{lat:28.6139,lon:77.209,tz:5.5,fajr:18,isha:18},in_mb:{lat:19.076,lon:72.8777,tz:5.5,fajr:18,isha:18}};
+var PN=["Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"];
+PN=["الفجر","الشروق","الظهر","العصر","المغرب","العشاء"];
+var DA=["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],HM=["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"],GM=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+var DEF={mosque:"غسان العيسى",city:"kw",theme:"emerald",rot:"0",offset:0,autoAdh:7,adhanAdj:[0,0,0,0,0,0],iqamaWait:[20,0,15,15,10,15]};
+var cfg=JSON.parse(localStorage.getItem("muaqita_ar_v9")||"null")||JSON.parse(JSON.stringify(DEF));
+if(!Array.isArray(cfg.adhanAdj)||cfg.adhanAdj.length!==6)cfg.adhanAdj=[0,0,0,0,0,0];
+if(!Array.isArray(cfg.iqamaWait)||cfg.iqamaWait.length!==6)cfg.iqamaWait=[20,0,15,15,10,15];
+if(typeof cfg.autoAdh==="undefined")cfg.autoAdh=7;
+var tAdj=[],tWait=[],manAdh=0,fIdx=0;
+function dtr(d){return d*Math.PI/180}function rtd(r){return r*180/Math.PI}
+function calcBase(dt,ck){
+  var c=CITIES[ck]||CITIES.kw,y=dt.getFullYear(),m=dt.getMonth()+1,d=dt.getDate();
+  if(m<=2){y-=1;m+=12}var A=Math.floor(y/100),B=2-A+Math.floor(A/4),jd=Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5,D=jd-2451545;
+  var g=(357.529+.98560028*D)%360,q=(280.459+.98564736*D)%360,L=(q+1.915*Math.sin(dtr(g))+.02*Math.sin(dtr(2*g)))%360,e=23.439-.00000036*D;
+  var RA=(rtd(Math.atan2(Math.cos(dtr(e))*Math.sin(dtr(L)),Math.cos(dtr(L))))/15+24)%24,decl=rtd(Math.asin(Math.sin(dtr(e))*Math.sin(dtr(L)))),eqT=q/15-RA;
+  if(eqT>12)eqT-=24;if(eqT<-12)eqT+=24;var dh=12+c.tz-(c.lon/15)-eqT;
+  function ha(a){var ch=(-Math.sin(dtr(a))-Math.sin(dtr(c.lat))*Math.sin(dtr(decl)))/(Math.cos(dtr(c.lat))*Math.cos(dtr(decl)));return ch>1?0:ch<-1?12:rtd(Math.acos(ch))/15}
+  var sr=dh-ha(.833),ss=dh+ha(.833),fj=dh-ha(c.fajr),asr=dh+ha(-rtd(Math.atan(1/(1+Math.tan(dtr(Math.abs(c.lat-decl))))))),ish=c.isha>30?ss+c.isha/60:dh+ha(c.isha);
+  return [fj,sr,dh,asr,ss,ish].map(function(v){return Math.round(v*60)});
+}
+function getEff(dt,ck,adj){return calcBase(dt,ck).map(function(v,i){return((v+(Number(adj[i])||0))%1440+1440)%1440})}
+function m2s(m){m=((m%1440)+1440)%1440;var h=Math.floor(m/60),n=m%60;return(h<10?"0":"")+h+":"+(n<10?"0":"")+n}
+function p2(n){return n<10?"0"+n:""+n}
+function getHijri(dt,off){
+  var d=new Date(dt.getTime()+off*864e5),day=d.getDate(),m=d.getMonth()+1,y=d.getFullYear();
+  if(m<3){y-=1;m+=12}var a=Math.floor(y/100),b=2-a+Math.floor(a/4),jd=Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+day+b-1524;
+  var l=jd-1948440+10632,n=Math.floor((l-1)/10631);l=l-10631*n+354;
+  var j=Math.floor((10985-l)/5316)*Math.floor(50*l/17719)+Math.floor(l/5670)*Math.floor(43*l/15238);
+  l=l-Math.floor((30-j)/15)*Math.floor(17719*j/50)-Math.floor(j/16)*Math.floor(15238*j/43)+29;
+  var hm=Math.floor(24*l/709),hd=l-Math.floor(709*hm/24),hy=30*n+j-30;return hd+" "+HM[hm-1]+" "+hy;
+}
+function applyLayout(){
+  document.body.className=cfg.theme==="emerald"?"":"theme-"+cfg.theme;
+  document.getElementById("mosqueNameEl").textContent=cfg.mosque;
+  var st=document.getElementById("stage"),vw=window.innerWidth,vh=window.innerHeight,rot=parseInt(cfg.rot||"0",10);
+  var sw=(rot===90||rot===270)?1280:720,sh=(rot===90||rot===270)?720:1280,sc=Math.min(vw/sw,vh/sh);
+  st.style.transform="translate("+(vw-720)/2+"px,"+(vh-1280)/2+"px) rotate("+rot+"deg) scale("+sc+")";
+}
+function updateScreen(){
+  var now=new Date(),h=now.getHours(),m=now.getMinutes(),s=now.getSeconds(),ns=h*3600+m*60+s;
+  document.getElementById("clockEl").textContent=p2(h)+":"+p2(m)+":"+p2(s);
+  document.getElementById("dayEl").textContent=DA[now.getDay()];
+  document.getElementById("datesEl").textContent=getHijri(now,parseInt(cfg.offset||0,10))+" | "+now.getDate()+" "+GM[now.getMonth()]+" "+now.getFullYear();
+  var isOp=document.getElementById("settingsModal").className.indexOf("show")!==-1;
+  var ck=isOp?document.getElementById("inCity").value:cfg.city,adj=isOp?tAdj:cfg.adhanAdj,wt=isOp?tWait:cfg.iqamaWait;
+  var autoDelay=(Number(cfg.autoAdh)||0)*60;
+  var am=getEff(now,ck,adj),html="",act=-1,st="next",tSec=0,tIdx=0;
+  for(var i=0;i<6;i++){
+    var aS=am[i]*60,wM=i===1?0:(Number(wt[i])||0),iqS=aS+wM*60;
+    if(i!==1&&ns>=aS&&ns<iqS){st="iqama";act=i;tSec=iqS-ns;tIdx=i;break}
+    if(i!==1&&ns>=iqS&&ns<iqS+60){st="iqama_msg";act=i;break}
+    if(i!==1&&autoDelay>0&&ns>=iqS+autoDelay&&ns<iqS+autoDelay+180){st="adhkar";act=i;break}
+  }
+  if(st==="next"){
+    var fnd=false;
+    for(var j=0;j<6;j++){if(am[j]*60>ns){tIdx=j;tSec=am[j]*60-ns;act=j;fnd=true;break}}
+    if(!fnd){var tm=getEff(new Date(now.getTime()+864e5),ck,adj);tIdx=0;tSec=(86400-ns)+tm[0]*60;act=0}
+  }
+  for(var k=0;k<6;k++){
+    var iqCell=k===1?'<span class="c-dash">— • —</span>':'<span class="c-iqa">'+m2s(am[k]+(Number(wt[k])||0))+'</span>';
+    var cls="p-row"+(k===act?" act":"")+(st==="iqama"&&k===act&&s%2===1?" blk":"");
+    html+='<div class="'+cls+'"><span class="c-adh">'+m2s(am[k])+'</span><span class="c-nam">'+PN[k]+'</span>'+iqCell+'</div>';
+  }
+  document.getElementById("rowsContainer").innerHTML=html;
+  var cdl=document.getElementById("cdLabelEl"),cdt=document.getElementById("cdTimeEl");
+  if(st==="iqama"){
+    cdl.textContent="المتبقي لإقامة "+PN[tIdx];
+    if(tSec<60){cdt.textContent=p2(tSec);cdt.className="cd-tm last"}
+    else{cdt.textContent=p2(Math.floor(tSec/60))+":"+p2(tSec%60);cdt.className="cd-tm mmss"}
+  }else{
+    cdl.textContent="المتبقي ل"+(tIdx===1?"ـ":"صلاة ")+PN[tIdx];
+    cdt.textContent=p2(Math.floor(tSec/3600))+":"+p2(Math.floor((tSec%3600)/60))+":"+p2(tSec%60);cdt.className="cd-tm";
+  }
+  var iqO=document.getElementById("iqamaOverlay"),adO=document.getElementById("adhkarOverlay");
+  if(Date.now()<manAdh){iqO.className="ov";adO.className="ov show"}
+  else if(st==="iqama_msg"){iqO.className="ov show";adO.className="ov"}
+  else if(st==="adhkar"){iqO.className="ov";adO.className="ov show"}
+  else{iqO.className="ov";adO.className="ov"}
+}
+function renderEdit(){
+  var pm=getEff(new Date(),document.getElementById("inCity").value,tAdj),h="";
+  for(var i=0;i<6;i++){
+    h+='<div class="pm-row"><div class="pm-c pm-n">'+PN[i]+'</div><div class="pm-c"><div style="font-size:15px;color:#c62828;font-weight:bold;">الأذان</div><div style="direction:ltr"><button type="button" class="pm-b nav-item" onclick="adjA('+i+',-1)">-</button><span class="pm-v">'+m2s(pm[i])+'</span><button type="button" class="pm-b nav-item" onclick="adjA('+i+',1)">+</button></div></div>';
+    h+=i!==1?'<div class="pm-c"><div style="font-size:15px;color:#0b6e4f;font-weight:bold;">الإقامة (دقيقة)</div><div style="direction:ltr"><button type="button" class="pm-b nav-item" onclick="adjI('+i+',-1)">-</button><span class="pm-v">'+tWait[i]+'</span><button type="button" class="pm-b nav-item" onclick="adjI('+i+',1)">+</button></div></div>':'<div class="pm-c" style="color:#c99a2e;font-size:20px;">— • —</div>';
+    h+='</div>';
+  }
+  document.getElementById("editPrayers").innerHTML=h;
+}
+function adjA(i,d){tAdj[i]=(Number(tAdj[i])||0)+d;renderEdit();updateScreen();refFoc()}
+function adjI(i,d){tWait[i]=Math.max(1,Math.min(60,(Number(tWait[i])||10)+d));renderEdit();updateScreen();refFoc()}
+function onCityChange(){renderEdit();updateScreen()}
+function openSettings(){
+  document.getElementById("inCity").value=cfg.city;document.getElementById("inTheme").value=cfg.theme;
+  document.getElementById("inMosque").value=cfg.mosque;document.getElementById("inRot").value=cfg.rot;
+  document.getElementById("inAutoAdh").value=String(cfg.autoAdh);
+  document.getElementById("inOffset").value=cfg.offset;tAdj=cfg.adhanAdj.map(Number);tWait=cfg.iqamaWait.map(Number);
+  renderEdit();document.getElementById("settingsModal").className="modal show";fIdx=0;refFoc();
+}
+function closeSettings(){document.getElementById("settingsModal").className="modal";updateScreen()}
+function saveSettings(){
+  cfg.city=document.getElementById("inCity").value;cfg.theme=document.getElementById("inTheme").value;
+  cfg.mosque=document.getElementById("inMosque").value||"غسان العيسى";cfg.rot=document.getElementById("inRot").value;
+  cfg.autoAdh=parseInt(document.getElementById("inAutoAdh").value,10);
+  cfg.offset=parseInt(document.getElementById("inOffset").value,10)||0;cfg.adhanAdj=tAdj.map(Number);cfg.iqamaWait=tWait.map(Number);
+  localStorage.setItem("muaqita_ar_v9",JSON.stringify(cfg));document.getElementById("settingsModal").className="modal";applyLayout();updateScreen();
+}
+function resetAll(){cfg=JSON.parse(JSON.stringify(DEF));tAdj=cfg.adhanAdj.map(Number);tWait=cfg.iqamaWait.map(Number);localStorage.removeItem("muaqita_ar_v9");document.getElementById("settingsModal").className="modal";applyLayout();updateScreen()}
+function triggerAdhkar(){manAdh=Date.now()+18e4;updateScreen()}
+function testAdhkar(){closeSettings();triggerAdhkar()}
+function hideOverlays(){manAdh=0;updateScreen()}
+function refFoc(){
+  var it=document.querySelectorAll("#settingsModal .nav-item");
+  for(var i=0;i<it.length;i++)it[i].classList.remove("tv-focus");
+  if(it.length){if(fIdx>=it.length)fIdx=0;if(fIdx<0)fIdx=it.length-1;it[fIdx].classList.add("tv-focus");it[fIdx].focus()}
+}
+document.addEventListener("keydown",function(e){
+  var op=document.getElementById("settingsModal").className.indexOf("show")!==-1;
+  var adSh=document.getElementById("adhkarOverlay").className.indexOf("show")!==-1;
+  if(!op){
+    if(e.key==="Enter"||e.keyCode===13){openSettings();e.preventDefault()}
+    else if(e.key==="1"||e.key==="ArrowRight"||e.keyCode===49||e.keyCode===39){triggerAdhkar();e.preventDefault()}
+    else if(adSh&&(e.key==="0"||e.key==="Escape"||e.key==="Backspace"||e.keyCode===48||e.keyCode===461||e.keyCode===10009)){hideOverlays();e.preventDefault()}
+    return;
+  }
+  if(e.key==="Escape"||e.key==="Backspace"||e.keyCode===461||e.keyCode===10009){if(document.activeElement&&document.activeElement.tagName==="INPUT")return;closeSettings();e.preventDefault()}
+  else if(e.key==="ArrowDown"||e.key==="ArrowLeft"){fIdx++;refFoc();e.preventDefault()}
+  else if(e.key==="ArrowUp"||e.key==="ArrowRight"){fIdx--;refFoc();e.preventDefault()}
+});
+window.addEventListener("resize",applyLayout);applyLayout();updateScreen();setInterval(updateScreen,1000);
+</script>
+</body>
+</html>
